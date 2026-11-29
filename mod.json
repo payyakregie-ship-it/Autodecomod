@@ -1,0 +1,11 @@
+{
+  "geode": "$GEODE_VERSION",
+  "gd": {
+    "android": "2.2081"
+  },
+  "id": "urclaim222.auto-deco",
+  "name": "Auto Deco",
+  "version": "v1.0.0",
+  "developer": "Zilko",
+  "description": "Automatic level decoration with style presets."
+}
