@@ -1,51 +1,48 @@
 
-
 #include <Geode/Geode.hpp>
-#include <string>
-#include <vector>
+#include <Geode/modify/EditorUI.hpp>
 
 using namespace geode::prelude;
 
-namespace AutoDeco {
+class $modify(AutoDecoEditor, EditorUI) {
 
-    const std::vector<std::string> styles = {
-        "Grief",
-        "Cycles X",
-        "Future Funk",
-        "iSpy",
-        "Bloodbath",
-        "Heartbeat",
-        "Bloodlust",
-        "Time Extreme",
-        "Stereo Extremeness",
-        "Sonic Wave",
-        "Nine Circles"
-    };
+    bool init(LevelEditorLayer* editorLayer) {
+        if (!EditorUI::init(editorLayer))
+            return false;
 
-    std::string getSelectedStyle() {
-        return Mod::get()->getSettingValue<std::string>(
-            "selected-style"
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
+
+        auto menu = CCMenu::create();
+        menu->setPosition({0, 0});
+
+        auto label = CCLabelBMFont::create(
+            "SCAN DECO",
+            "bigFont.fnt"
         );
+
+        auto button = CCMenuItemSpriteExtra::create(
+            label,
+            this,
+            menu_selector(AutoDecoEditor::onScan)
+        );
+
+        button->setScale(0.55f);
+        button->setPosition({
+            winSize.width - 45,
+            winSize.height / 2
+        });
+
+        menu->addChild(button);
+        this->addChild(menu, 100);
+
+        return true;
     }
 
-    bool isValidStyle(const std::string& style) {
-        for (const auto& item : styles) {
-            if (item == style) {
-                return true;
-            }
-        }
-        return false;
+    void onScan(CCObject*) {
+        FLAlertLayer::create(
+            "AUTO DECO",
+            "SCAN DECO button is working!\nDecoration scanning is coming soon.",
+            "OK"
+        )->show();
     }
-}
-
-$execute {
-    auto style = AutoDeco::getSelectedStyle();
-
-    if (AutoDeco::isValidStyle(style)) {
-        log::info("AUTO DECO loaded!");
-        log::info("Selected style: {}", style);
-    } else {
-        log::error("Invalid AUTO DECO style!");
-    }
-}
-
+};
