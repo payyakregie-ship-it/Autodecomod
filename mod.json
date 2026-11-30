@@ -1,33 +1,11 @@
-
 {
   "geode": "5.11.2",
   "gd": {
     "android": "2.2081"
   },
   "id": "urclaim222.auto-deco",
-  "name": "Auto Deco",
-  "version": "v1.0.0",
+  "name": "deco for urclaim",
+  "version": "v1.2.1",
   "developer": "urclaim222",
-  "description": "Automatically decorate Geometry Dash levels with different style presets.",
-  "settings": {
-    "selected-style": {
-      "name": "Decoration Style",
-      "description": "Choose your AUTO DECO style.",
-      "type": "string",
-      "default": "Grief",
-      "one-of": [
-        "Grief",
-        "Cycles X",
-        "Future Funk",
-        "iSpy",
-        "Bloodbath",
-        "Heartbeat",
-        "Bloodlust",
-        "Time Extreme",
-        "Stereo Extremeness",
-        "Sonic Wave",
-        "Nine Circles"
-      ]
-    }
-  }
+  "description": "Auto Deco - scan, save and reuse level decoration."
 }
